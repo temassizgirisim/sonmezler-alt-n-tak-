@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sönmezler Altın Takı - Güvenli Ödeme Ekranı</title>
+    <style>
+        /* Genel Sıfırlama ve Yazı Tipi Ayarları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        /* Arka Plan ve Ortalama */
+        body {
+            background-color: #0b111e;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+        /* Ana Kart Konteyneri */
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: #131b2e;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+        /* Üst Logo Alanı */
+        .logo-box {
+            width: 64px;
+            height: 64px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 16px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .logo-box svg {
+            width: 32px;
+            height: 32px;
+            fill: #10b981;
+        }
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #ffffff;
+        }
+        .subtitle {
+            font-size: 13px;
+            color: #10b981;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+        /* Bilgi Kartları */
+        .card {
+            background: #1a253c;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .card-label {
+            font-size: 11px;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .card-value {
+            font-size: 15px;
+            color: #f8fafc;
+            font-weight: 500;
+            word-break: break-all;
+            margin-bottom: 12px;
+        }
+        /* Kopyalama Butonları */
+        .copy-btn {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            width: 100%;
+            justify-content: center;
+        }
+        .copy-btn:active {
+            background: rgba(16, 185, 129, 0.2);
+            transform: scale(0.98);
+        }
+        /* Uyarı Kutusu */
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            text-align: left;
+            font-size: 13px;
+            color: #fbbf24;
+            line-height: 1.4;
+        }
+        /* Alt Bilgi Notu */
+        .footer-note {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 16px;
+            line-height: 1.4;
+        }
+        /* Bildirim (Toast) Balonu */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #10b981;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Üst İkon ve Marka Başlığı -->
+        <div class="logo-box">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h1>Sönmezler Altın Takı</h1>
+        <div class="subtitle">Güvenli Ödeme Ekranı</div>
+
+        <!-- Alıcı Adı Kartı -->
+        <div class="card">
+            <div class="card-label">Alıcı Adı / Unvanı</div>
+            <div class="card-value">Sönmezler Altın Takı</div>
+            <button class="copy-btn" onclick="copyText('Sönmezler Altın Takı', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Unvanı Kopyala
+            </button>
+        </div>
+
+        <!-- IBAN Kartı -->
+        <div class="card">
+            <div class="card-label">IBAN Numarası</div>
+            <div class="card-value" style="font-family: monospace; font-size: 16px; letter-spacing: 0.5px;">TR12 0001 5001 5800 7380 3025 38</div>
+            <button class="copy-btn" onclick="copyText('TR120001500158007380302538', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                IBAN'ı Kopyala
+            </button>
+        </div>
+
+        <!-- Açıklama Uyarısı -->
+        <div class="warning-box">
+            ⚠️ <b>Açıklama Uyarısı:</b> Ödeme yaparken açıklama kısmına "altın bedeli" yazmayı unutmayınız.
+        </div>
+
+        <!-- Önerilen Açıklama Metni Kartı -->
+        <div class="card">
+            <div class="card-label">Önerilen Açıklama Metni</div>
+            <div class="card-value">altın bedeli</div>
+            <button class="copy-btn" onclick="copyText('altın bedeli', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Açıklamayı Kopyala
+            </button>
+        </div>
+
+        <!-- Alt Bilgi -->
+        <div class="footer-note">
+            Ödemeyi yaptıktan sonra dekontu işletme yetkilisine ekrandan gösterebilirsiniz.
+        </div>
+    </div>
+
+    <!-- Kopyalandı Bildirimi -->
+    <div id="toast" class="toast">Panoya kopyalandı!</div>
+
+    <script>
+        /**
+         * Metni panoya kopyalar ve buton ile bildirim animasyonunu tetikler.
+         * Hem modern clipboard API hem de iframe içi uyumluluk için execCommand fallback içerir.
+         */
+        function copyText(text, btn) {
+            const onSuccess = () => {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '✓ Kopyalandı';
+                btn.style.background = '#10b981';
+                btn.style.color = '#ffffff';
+                
+                showToast();
+
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = 'rgba(16, 185, 129, 0.1)';
+                    btn.style.color = '#10b981';
+                }, 2000);
+            };
+
+            // Öncelikli olarak execCommand ile iframe/mobil uyumlu kopyalama
+            try {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                if (successful) {
+                    onSuccess();
+                    return;
+                }
+            } catch (err) {
+                // Fallback olarak navigator.clipboard dene
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(onSuccess).catch(() => {});
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
+```
